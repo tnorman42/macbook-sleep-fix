@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# /usr/lib/systemd/system-sleep/macbook-suspend-fix
+# Re-apply Intel MacBook suspend/wakeup fixes after resume.
+if [[ "${1:-}" == "post" ]]; then
+  /usr/local/sbin/macbook-suspend-fix.sh || true
+fi

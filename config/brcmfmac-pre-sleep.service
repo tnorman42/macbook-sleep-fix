@@ -1,0 +1,14 @@
+# /etc/systemd/system/brcmfmac-pre-sleep.service
+# Unload Broadcom Wi-Fi (and FaceTime HD if loaded) before sleep/hibernation
+# so resume does not encounter stale Broadcom firmware state.
+[Unit]
+Description=Unload Broadcom Wi-Fi/camera modules before sleep
+DefaultDependencies=no
+Before=sleep.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'for m in facetimehd brcmfmac_wcc brcmfmac; do modprobe -r "$m" 2>/dev/null || true; done; if [ ! -d /sys/module/facetimehd ]; then for d in /sys/bus/pci/devices/*; do [ -r "$d/vendor" ] && [ -r "$d/device" ] || continue; [ "$(cat "$d/vendor")" = "0x14e4" ] && [ "$(cat "$d/device")" = "0x1570" ] && [ -w "$d/power/control" ] && echo auto > "$d/power/control" 2>/dev/null || true; done; fi'
+
+[Install]
+WantedBy=sleep.target

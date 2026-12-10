@@ -1,0 +1,17 @@
+# /etc/systemd/system/brcmfmac-post-sleep.service
+# Reload Broadcom Wi-Fi strictly AFTER systemd-sleep finishes (never mid-way
+# between S3 and Hibernate, and never while usermodehelper is frozen).
+# Also disarms any unused suspend-then-hibernate RTC wakealarm and re-applies
+# Intel MacBook wakeup fixes.
+[Unit]
+Description=Reload brcmfmac, clear STH RTC wakealarm, and re-apply MacBook wakeup fix after sleep
+DefaultDependencies=no
+After=systemd-suspend.service systemd-hibernate.service systemd-hybrid-sleep.service systemd-suspend-then-hibernate.service
+Before=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'if [ -x /usr/local/sbin/arm-sth-wakealarm.sh ] && [ -w /sys/class/rtc/rtc0/wakealarm ]; then echo 0 > /sys/class/rtc/rtc0/wakealarm 2>/dev/null || true; fi; modprobe brcmfmac 2>/dev/null || true; modprobe brcmfmac_wcc 2>/dev/null || true; /usr/local/sbin/macbook-suspend-fix.sh || true'
+
+[Install]
+WantedBy=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target

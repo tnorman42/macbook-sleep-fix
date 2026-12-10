@@ -1,0 +1,13 @@
+# /etc/systemd/system/macbook-suspend-fix.service
+[Unit]
+Description=Intel MacBook S3 NVMe D3cold fix and ACPI wakeup cleanup
+After=local-fs.target systemd-udevd.service
+Before=sleep.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/macbook-suspend-fix.sh
+
+[Install]
+WantedBy=multi-user.target

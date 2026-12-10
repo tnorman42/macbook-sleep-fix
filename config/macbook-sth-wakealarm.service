@@ -1,0 +1,16 @@
+# /etc/systemd/system/macbook-sth-wakealarm.service
+# Program hardware ACPI RTC wakealarm right before suspend-then-hibernate
+# (runs after pre-sleep hooks via sleep.target, and does not run on plain
+# `systemctl suspend` or manual `systemctl hibernate`).
+[Unit]
+Description=Arm Intel MacBook ACPI RTC wakealarm for suspend-then-hibernate
+DefaultDependencies=no
+After=sleep.target
+Before=systemd-suspend-then-hibernate.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/arm-sth-wakealarm.sh
+
+[Install]
+WantedBy=suspend-then-hibernate.target
