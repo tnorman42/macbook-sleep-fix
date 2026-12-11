@@ -1,6 +1,6 @@
 # macbook-sleep-fix
 
-> `tnorman42` (Tim Norman) is a 50-something-year-old curmudgeon of a software engineer (founder, ex-Google, blah blah blah) who is enjoying pushing his AI agents to their limits. This repo is co-developed with Google Antigravity (Gemini) and reviewed by Tim.
+> Maintained by Tim Norman ([`@tnorman42`](https://github.com/tnorman42)). Co-developed with Google Antigravity (Gemini 4 Neon) and reviewed by Tim.
 
 S3 deep-sleep (~0.85%/hr drain) and macOS-style `suspend-then-hibernate` (SafeSleep) fixes for Intel MacBooks running Linux.
 
